@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist/wght.css';
+
+/* Geist sets the Latin text; Anek Bangla covers the Bangla. */
+@font-face { font-family: 'Anek Bangla Variable'; font-display: swap; font-weight: 100 800; src: url('@fontsource-variable/anek-bangla/files/anek-bangla-bengali-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
+
+/* The whole site is dark (`dark` on <html>), whatever the visitor's system setting. The kit reads this for its label colours. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Geist Variable', 'Anek Bangla Variable', system-ui, sans-serif;
+  --color-page: #08090a;
+  --color-panel: #121315;
+  --color-raised: #1b1c1f;
+  --color-line: #2b2c31;
+  --color-mute: #a0a0ab;
+  --color-primary: #3d00ff;
+  --color-focus: #9a85ff;
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; background: var(--color-page); }
+body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: #f7f7f8; background: var(--color-page); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+/* One pair of left and right edges for the whole page: a shell inside a scene gives back the scene's own margin. */
+:root { --gutter: 1.5rem; --inset: .5rem; @media (min-width: 48rem) { --gutter: 3rem; --inset: .75rem; } }
+@utility shell { width: 100%; max-width: calc(86rem - 2 * var(--in, 0rem)); margin-inline: auto; padding-inline: calc(var(--gutter) - var(--in, 0rem)); }
+/* Full-width rounded panels, inset from the window edge. */
+@utility scene { --in: var(--inset); position: relative; isolation: isolate; overflow: hidden; margin-inline: var(--inset); border-radius: 1.75rem; background: var(--color-panel); @media (min-width: 48rem) { border-radius: 2.75rem; } }
+@utility backdrop { position: absolute; inset: 0; z-index: -10; width: 100%; height: 100%; object-fit: cover; }
+@utility title { font-weight: 600; letter-spacing: -0.045em; line-height: 1.04; font-size: clamp(2.1rem, 4.4vw, 3.75rem); }
+
+/* Shade where the page passes under the fixed glass bars (a plain gradient: a backdrop blur here halves the scroll speed). The top one appears once the page has scrolled. */
+.edge { position: fixed; inset-inline: 0; z-index: 30; height: 7.5rem; pointer-events: none; --edge: rgb(8 9 10 / .94), rgb(8 9 10 / .9) 58%, rgb(8 9 10 / .5) 80%, rgb(8 9 10 / 0); }
+.edge-top { top: 0; background: linear-gradient(to bottom, var(--edge)); }
+.edge-bottom { bottom: 0; background: linear-gradient(to top, var(--edge)); }
+@supports (animation-timeline: scroll()) {
+  .edge-top { animation: edge-in linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+}
+@keyframes edge-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
