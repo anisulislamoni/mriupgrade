@@ -80,3 +80,15 @@ export const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mrichowdhury/' },
   { label: 'X', href: 'https://twitter.com/mrichowdhury' },
 ]
+
+/** Shown in the news bar only if the firm's blog can't be reached. The live list comes from `src/news.ts`. */
+export const savedNews = [
+  { title: "Renewing a B-1/B-2 Visa From Bangladesh: Why the U.S. Embassy Dhaka No Longer Offers Dropbox and What the Interview Now Requires", href: "https://mrichowdhury.com/renewing-a-b-1-b-2-visa-from-bangladesh-why-the-u-s-embassy-dhaka-no-longer-offers-dropbox-and-what-the-interview-now-requires/" },
+  { title: "From L-1A to EB-1C: How a Bangladeshi Business Owner Turns a U.S. Branch Office Into a Green Card", href: "https://mrichowdhury.com/from-l-1a-to-eb-1c-how-a-bangladeshi-business-owner-turns-a-u-s-branch-office-into-a-green-card/" },
+  { title: "USCIS Denied Your Case? How Form I-290B, Motions to Reopen and Appeals Work for Bangladeshi Applicants", href: "https://mrichowdhury.com/uscis-denied-your-case-how-form-i-290b-motions-to-reopen-and-appeals-work-for-bangladeshi-applicants/" },
+  { title: "Guardianship or Adoption: How a Bangladesh Court Order Becomes a U.S. Visa for a Child", href: "https://mrichowdhury.com/guardianship-or-adoption-how-a-bangladesh-court-order-becomes-a-u-s-visa-for-a-child/" },
+  { title: "Bangladesh Marriage Registration and Divorce from Abroad: Documents That Matter for U.S. Immigration", href: "https://mrichowdhury.com/bangladesh-marriage-registration-and-divorce-from-abroad-documents-that-matter-for-u-s-immigration/" },
+  { title: "K-3 vs CR-1: Why the K-3 Spouse Visa Rarely Issues and What Bangladeshi Couples Should File Instead", href: "https://mrichowdhury.com/k-3-vs-cr-1-why-the-k-3-spouse-visa-rarely-issues-and-what-bangladeshi-couples-should-file-instead-2/" },
+  { title: "U Visa for Victims of Crime: How Form I-918 Works for Bangladeshi Applicants", href: "https://mrichowdhury.com/u-visa-for-victims-of-crime-how-form-i-918-works-for-bangladeshi-applicants/" },
+  { title: "Green Card Renewal or Replacement: What Bangladeshi Permanent Residents Should Know Before Filing Form I-90", href: "https://mrichowdhury.com/green-card-renewal-or-replacement-what-bangladeshi-permanent-residents-should-know-before-filing-form-i-90/" },
+]

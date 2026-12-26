@@ -11,12 +11,16 @@ import { Services } from '../components/Services'
 import { Stories } from '../components/Stories'
 import { Videos } from '../components/Videos'
 import { contact, offices, socials } from '../content'
+import { getNews } from '../news'
 
 const title = 'U.S. Visa & Immigration Lawyer in Bangladesh | M. R. I. Chowdhury & Associates'
 const description =
   'U.S. visas, green cards, visa refusal review, child adoption, marriage registration and e-notary, with offices in Dhaka and Dallas.'
 
 export const Route = createFileRoute('/')({
+  loader: () => getNews(),
+  // Vercel keeps the page for 10 minutes, so visitors never wait for the blog.
+  headers: () => ({ 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400' }),
   head: () => ({
     meta: [
       { title },
@@ -46,19 +50,20 @@ export const Route = createFileRoute('/')({
 })
 
 function Home() {
+  const news = Route.useLoaderData()
   const [refusal, setRefusal] = useState<string[]>(['214(b)'])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">
         Skip to content
       </a>
-      <Header />
+      <Header news={news} />
       <main id="main">
         <Hero onRefusal={(code) => setRefusal([code])} />
         <Services />
         <Refusals open={refusal} onOpenChange={setRefusal} />
-        <Founder />
         <Stories />
+        <Founder />
         <Videos />
         <Contact />
       </main>

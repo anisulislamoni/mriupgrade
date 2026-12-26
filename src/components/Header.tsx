@@ -4,7 +4,9 @@ import { COHESION } from '@/components/liquid-glass/engine'
 import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger } from '@/components/liquid-glass/glass-menu'
 import { GlassPopover, GlassPopoverContent, GlassPopoverDescription, GlassPopoverTitle, GlassPopoverTrigger } from '@/components/liquid-glass/glass-popover'
 import { contact, firmLinks } from '../content'
+import type { NewsItem } from '../news'
 import { Icon } from './Icon'
+import { NewsBar } from './NewsBar'
 
 // The kit melts glass buttons that come within 6 px of each other. With a fixed header, every page
 // button that scrolls past would fuse with it, so this is off for the whole site.
@@ -13,21 +15,22 @@ COHESION.on = false
 const sections = [
   { label: 'Services', href: '#services' },
   { label: 'Refusals', href: '#refusals' },
-  { label: 'Founder', href: '#founder' },
   { label: 'Stories', href: '#stories' },
+  { label: 'Founder', href: '#founder' },
   { label: 'Offices', href: '#contact' },
 ]
 
 const go = (href: string) => window.location.assign(href)
 
-export function Header() {
+export function Header({ news }: { news: NewsItem[] }) {
   return (
     <>
       {/* Softens what scrolls under the glass, so page buttons never read as part of the bar. */}
       <div aria-hidden="true" className="edge edge-top" />
       <div aria-hidden="true" className="edge edge-bottom md:hidden" />
       <header className="fixed inset-x-0 top-0 z-40">
-        <div className="shell flex items-center justify-between gap-3 pt-5 md:pt-7">
+        <NewsBar items={news} />
+        <div className="shell flex items-center justify-between gap-3 pt-4 md:pt-6">
           <GlassButton asChild size="lg" pull={false}>
             <a href="/" aria-label="M. R. I. Chowdhury & Associates, home" className="whitespace-nowrap !font-semibold">
               M. R. I. Chowdhury
